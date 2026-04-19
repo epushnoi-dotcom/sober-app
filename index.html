@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Трезвость</title>
+
+<style>
+body {
+    font-family: -apple-system;
+    background: #0f0f0f;
+    color: white;
+    margin: 0;
+    text-align: center;
+}
+
+.header {
+    font-size: 28px;
+    margin: 20px;
+}
+
+.card {
+    background: #1c1c1e;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: #30d158;
+    color: white;
+    font-size: 16px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header" id="counter">0 дней без алкоголя</div>
+
+<div class="card">
+    <input id="note" placeholder="Комментарий...">
+    <button onclick="addDay()">Отметить сегодня</button>
+</div>
+
+<script>
+let entries = JSON.parse(localStorage.getItem("entries") || "[]");
+
+function save() {
+    localStorage.setItem("entries", JSON.stringify(entries));
+}
+
+function addDay() {
+    let today = new Date().toDateString();
+
+    if (entries.find(e => e.date === today)) {
+        alert("Уже отмечено");
+        return;
+    }
+
+    let note = document.getElementById("note").value;
+
+    entries.push({ date: today, note });
+    save();
+    render();
+}
+
+function render() {
+    document.getElementById("counter").innerText =
+        entries.length + " дней без алкоголя";
+}
+
+render();
+</script>
+
+</body>
+</html>
